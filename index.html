@@ -712,6 +712,13 @@ body .sidebar .nav button{margin:0!important}
 @media(max-width:380px){#overviewDetails:not([open]) #accountSummaryTotal{display:block;margin:0 0 0 18px}#overviewDetails:not([open]) summary{white-space:normal;padding:8px 0;line-height:1.35}}
 @media(max-width:700px){:root:is([data-size="1.15"],[data-size="1.3"]) #overviewDetails:not([open]) #accountSummaryTotal{display:block;margin:0 0 0 20px}:root:is([data-size="1.15"],[data-size="1.3"]) #overviewDetails:not([open]) summary{white-space:normal;padding:8px 0;line-height:1.35}}
 
+/* ---------- copiar desde la ventana de editar (0.1.231) ---------- */
+#repeatMovement[style*="none"]+#copyMovement{display:none}
+@media(max-width:700px){
+ #movementForm .modal-actions:has(#repeatMovement:not([style*="none"])){display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#movementForm .modal-actions:has(#repeatMovement:not([style*="none"]))>div{display:contents!important}
+ #movementForm .modal-actions:has(#repeatMovement:not([style*="none"])) .btn{padding:8px 10px!important;font-size:calc(14px*var(--fs))!important}#movementForm #copyMovement{order:1;flex:1 1 42%}#movementForm #repeatMovement{order:2;flex:1 1 42%}#movementForm #deleteMovement{order:3;margin-right:auto}#movementForm #cancelModal{order:4}#movementForm .modal-actions .btn[type=submit]{order:5}
+}
+
 .welcome-card p{margin:8px 0 16px;color:var(--muted)}.install-app[hidden]{display:none!important}.more-tools .install-app{grid-column:1/-1;flex:1 1 100%}main{padding-top:max(14px,env(safe-area-inset-top))}
 </style>
 </head>
@@ -838,7 +845,7 @@ body .sidebar .nav button{margin:0!important}
   <h2 class="section-title">Datos y configuración</h2><p class="section-desc">Tus datos permanecen en este navegador. Exporta copias periódicas y consérvalas en un lugar seguro.</p>
   <div class="card database-card"><h2>Base de datos</h2><p class="hint">Consulta el estado de tus datos y gestiona tus copias.</p><div class="database-stats"><div class="database-stat"><span>Movimientos cargados</span><b id="dataCount">—</b></div><div class="database-stat"><span>Última fecha registrada</span><b id="dataLast">—</b></div><div class="database-stat"><span>Almacenamiento</span><b>Este navegador</b></div></div><h3 class="database-actions-title">Copias e importación</h3><div><button class="btn primary" id="exportJson">Exportar JSON</button><button class="btn" id="exportCsv">Exportar CSV</button><label class="btn" for="importFile">Importar Excel / JSON / CSV</label><input id="importFile" type="file" accept=".xlsx,.xls,.json,.csv" hidden></div><p class="smalltext" style="margin-top:12px">La importación de Excel funciona sin conexión.</p></div>
   <div id="categoryList" hidden></div>
-  <div class="card" style="margin-top:14px"><h2>Sobre esta versión</h2><p class="smalltext">Versión 0.1.230</p><details class="version-details"><summary>Ver cambios</summary><div id="versionHistory" class="version-history" aria-label="Historial de versiones"></div></details></div>
+  <div class="card" style="margin-top:14px"><h2>Sobre esta versión</h2><p class="smalltext">Versión 0.1.231</p><details class="version-details"><summary>Ver cambios</summary><div id="versionHistory" class="version-history" aria-label="Historial de versiones"></div></details></div>
  </section>
 </main>
 </div>
@@ -853,7 +860,7 @@ body .sidebar .nav button{margin:0!important}
 <label>Naturaleza económica<select id="fNature"><option>Pendiente de clasificar</option><option>Ingreso</option><option>Gasto fijo</option><option>Gasto variable</option><option>Gasto extraordinario</option><option>Ahorro / inversión</option><option>Transferencia interna</option><option>Financiación</option><option>Compra de activo</option></select></label>
 <label>Etiqueta INE<select id="fIneGroup"></select></label>
 <label class="wide">Notas<textarea id="fNotes" rows="2" placeholder="Observaciones opcionales"></textarea></label>
-</div><p class="smalltext" id="movementSuggestion" style="margin:12px 0 0">Escribe o selecciona un producto o categoría conocida para recibir sugerencias.</p><div class="modal-actions"><div style="display:flex;gap:8px"><button type="button" class="btn" id="deleteMovement" style="color:#9b1810;display:none">Eliminar</button><button type="button" class="btn" id="repeatMovement" style="display:none">↻ Crear plantilla</button></div><div style="margin-left:auto;display:flex;gap:8px"><button type="button" class="btn" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Guardar movimiento</button></div></div></form>
+</div><p class="smalltext" id="movementSuggestion" style="margin:12px 0 0">Escribe o selecciona un producto o categoría conocida para recibir sugerencias.</p><div class="modal-actions"><div style="display:flex;gap:8px"><button type="button" class="btn" id="deleteMovement" style="color:#9b1810;display:none">Eliminar</button><button type="button" class="btn" id="repeatMovement" style="display:none">↻ Crear plantilla</button><button type="button" class="btn" id="copyMovement">Copiar movimiento</button></div><div style="margin-left:auto;display:flex;gap:8px"><button type="button" class="btn" id="cancelModal">Cancelar</button><button class="btn primary" type="submit">Guardar movimiento</button></div></div></form>
 </div></div>
 <div class="modal-back" id="breakdownBack"><div class="modal" style="width:min(900px,100%)"><div class="modal-head"><div><h2 id="breakdownTitle">Desglose de movimientos</h2><p class="smalltext" id="breakdownSummary" style="margin:4px 0 0"></p></div><button class="close" id="closeBreakdown">✕</button></div><div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Producto / persona</th><th>Descripción</th><th>Categoría</th><th>Importe</th></tr></thead><tbody id="breakdownRows"></tbody></table></div></div></div>
 <!-- Lector de Excel SheetJS 0.18.5 (licencia Apache 2.0), comprimido. Solo se abre al importar un Excel. -->
@@ -1618,6 +1625,7 @@ VERSION_HISTORY.unshift(['0.1.196','Amplía y mejora la presentación del gráfi
 VERSION_HISTORY.unshift(['0.1.197','Sitúa el desglose de ING bajo su cuenta y amplía el espacio del gráfico.']);
 VERSION_HISTORY.unshift(['0.1.198','Aprovecha el espacio disponible para ampliar el gráfico de cuentas.']);
 VERSION_HISTORY.unshift(['0.1.199','Alinea a la izquierda la indicación de selección de cuentas.']);
+VERSION_HISTORY.unshift(['0.1.231','Al editar un movimiento aparece «Copiar movimiento», también en el móvil: crea uno nuevo con los mismos datos y la fecha de hoy.']);
 VERSION_HISTORY.unshift(['0.1.230','Repaso en móvil: el detalle de cada importe se lee como lista, los nombres de cuenta salen enteros y las plantillas y saldos caben bien. La copia de seguridad sirve también para la app instalada en el móvil.']);
 VERSION_HISTORY.unshift(['0.1.229','El panel «Cuentas a consultar» se lee bien con varias cuentas y nombres largos, y cada cuenta tiene su tono en el gráfico.']);
 VERSION_HISTORY.unshift(['0.1.228','Vuelve el color de cada categoría en los movimientos, en el icono y en la etiqueta. El resto de la app sigue en azul y neutros.']);
@@ -2923,9 +2931,14 @@ const compactPanelStyle=document.createElement('style');compactPanelStyle.textCo
   bar.querySelector('.page-title').remove();bar.classList.remove('title-bar');dashboard.prepend(header);header.after(bar);
 }
 {const paint=renderMovements;renderMovements=function(){$('movements').classList.toggle('multi',selectedOverviewAccounts.size>1);return paint.apply(this,arguments)};$('movements').classList.toggle('multi',selectedOverviewAccounts.size>1)}
+$('copyMovement').onclick=()=>{const edit=editingStageMovement,accountId=edit?.accountId||'legacy-ing',id=edit?.id??Number($('editId').value);openMovementCopy(accountId,id);$('modalBack').querySelector('.modal').scrollTop=0;$('modalTitle').textContent='Copia del movimiento'};
 /* ---------- versión instalable: sin histórico dentro, funciona sin conexión (0.1.230) ---------- */
 {
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  if('serviceWorker' in navigator){
+    /* Cuando llega una versión nueva se aplica sola, salvo que haya algo abierto a medias */
+    if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!topLayer()&&activePage==='dashboard')location.reload()},{once:true});
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
   const hasData=()=>movements.length>0||loadBankStage().movements.length>0;
   /* Pide al navegador que no borre los datos si falta espacio */
   if(hasData()&&navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
